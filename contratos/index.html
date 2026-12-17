@@ -41,6 +41,7 @@ input:focus-visible,select:focus-visible,textarea:focus-visible,button:focus-vis
 .chk input{width:22px;height:22px;min-height:0;margin-top:2px;flex:none;accent-color:var(--em)}
 button{font:inherit;font-weight:600;min-height:44px;padding:8px 16px;border:2px solid var(--line);border-radius:4px;background:var(--ink);color:var(--bg);cursor:pointer}
 button.go{background:var(--em);color:#04140d;border-color:var(--line);font-weight:800}
+a.btn{display:inline-flex;align-items:center;font-weight:800;min-height:44px;padding:8px 16px;border:2px solid var(--line);border-radius:4px;background:var(--em);color:#04140d;text-decoration:none}
 button.alt{background:transparent;color:var(--ink)}
 .act{display:flex;gap:10px;flex-wrap:wrap;padding:12px 16px;border-bottom:2px solid var(--line);background:var(--pk);color:var(--pkInk);align-items:center}
 .act p{margin:0;flex:1 1 220px;font-size:14px}
@@ -198,6 +199,7 @@ footer p{max-width:1240px;margin:0 auto}
 <h2>Vista previa</h2>
 <div class="act">
 <p id="falt"></p>
+<a class="go btn" id="pay" target="_blank" rel="noopener" hidden></a>
 <button class="go" id="pdf" type="button">Descargar PDF</button>
 <button class="alt" id="clr" type="button">Borrar datos</button>
 </div>
@@ -225,6 +227,13 @@ const $=i=>document.getElementById(i);
 const F=$('f');
 let T='renta';
 const KEY='contratos.v1';
+// Cobro: pega aquí el link de pago de Mercado Pago de cada documento. Vacío = gratis.
+const PAGO={
+  renta:{precio:29,link:''},
+  auto:{precio:29,link:''},
+  poder:{precio:19,link:''}
+};
+let pagado={};
 
 // ---------- números y fechas en letras ----------
 const U=['','uno','dos','tres','cuatro','cinco','seis','siete','ocho','nueve','diez','once','doce','trece','catorce','quince','dieciséis','diecisiete','dieciocho','diecinueve','veinte','veintiuno','veintidós','veintitrés','veinticuatro','veinticinco','veintiséis','veintisiete','veintiocho','veintinueve'];
@@ -323,11 +332,19 @@ function setT(t){
   T=t;
   document.querySelectorAll('.tabs button').forEach(b=>b.setAttribute('aria-selected',b.dataset.t===t));
   document.querySelectorAll('[data-for]').forEach(d=>d.hidden=d.dataset.for!==t);
-  render();
+  render();botones();
 }
 document.querySelectorAll('.tabs button').forEach(b=>b.onclick=()=>setT(b.dataset.t));
 F.addEventListener('input',render);F.addEventListener('change',render);
+function botones(){
+  const c=PAGO[T];const cobra=c&&c.link&&!pagado[T];
+  $('pay').hidden=!cobra;
+  if(cobra){$('pay').href=c.link;$('pay').textContent='Pagar $'+c.precio+' y descargar';$('pdf').textContent='Ya pagué: descargar PDF';$('pdf').className='alt'}
+  else{$('pdf').textContent='Descargar PDF';$('pdf').className='go'}
+}
+$('pay').onclick=()=>{pagado[T]='pend';setTimeout(()=>{$('pdf').hidden=false},500)};
 $('pdf').onclick=()=>{
+  const c=PAGO[T];if(c&&c.link&&!pagado[T]){$('falt').textContent='Primero paga con el botón verde; al terminar regresa aquí y descarga tu PDF.';return}
   const p=$('printDoc');p.innerHTML=$('doc').innerHTML;
   p.querySelectorAll('.f').forEach(s=>s.textContent='\u00a0'.repeat(28));
   const old=document.title;document.title={renta:'Contrato de arrendamiento',auto:'Contrato de compraventa de vehiculo',poder:'Carta poder'}[T];

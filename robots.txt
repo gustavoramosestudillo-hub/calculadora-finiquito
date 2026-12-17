@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://gustavoramosestudillo-hub.github.io/calculadora-finiquito/sitemap.xml

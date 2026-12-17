@@ -1,0 +1,256 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Calculadora de finiquito y liquidación</title>
+<meta name="claude:search" content="Calculadora laboral para México que estima finiquito y liquidación según la Ley Federal del Trabajo: aguinaldo, vacaciones, prima vacacional, prima de antigüedad e indemnización. La persona escribe su salario, fechas de ingreso y salida y el motivo, y ve el total con un desglose en barras. Diseño de bloques verde esmeralda, rosa y negro, como una caja de medicina.">
+<meta name="description" content="Calcula gratis tu finiquito o liquidación en México según la Ley Federal del Trabajo 2026-2027: aguinaldo, vacaciones dignas, prima vacacional, prima de antigüedad e indemnización, con desglose.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#04140d);--ink:light-dark(#0a0a0a,#eafff4);--em:#00a86b;--pk:light-dark(#ffd6e0,#3a1a24);--pkInk:light-dark(#0a0a0a,#ffd6e0);--line:light-dark(#0a0a0a,#2f5a47);--soft:light-dark(#f3faf6,#0a2419);--mut:light-dark(#3d4a44,#a9c7b8)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Schibsted Grotesk",system-ui,sans-serif;overflow-x:clip}
+header{background:var(--em);color:#04140d;padding:28px 16px 24px}
+.w{max-width:1240px;margin:0 auto}
+h1{font-weight:800;font-size:clamp(32px,6vw,52px);line-height:1.05;margin:0 0 10px}
+header p{margin:0;max-width:62ch;font-size:17px}
+main{max-width:1240px;margin:0 auto;padding:20px 16px 40px;display:grid;gap:20px;grid-template-columns:minmax(0,1fr)}
+@media(min-width:900px){main{grid-template-columns:minmax(0,5fr) minmax(0,6fr);align-items:start}#res{position:sticky;top:16px}}
+.box{border:2px solid var(--line);border-radius:6px;overflow:hidden}
+.box h2{margin:0;font-size:20px;font-weight:800;padding:12px 16px;border-bottom:2px solid var(--line)}
+form{padding:16px;display:grid;gap:14px}
+label{display:grid;gap:4px;font-weight:600;font-size:15px}
+small,.hint{font-weight:400;color:var(--mut);font-size:13px}
+input,select{font:inherit;font-size:16px;min-height:44px;padding:8px 10px;border:2px solid var(--line);border-radius:4px;background:var(--bg);color:var(--ink);width:100%}
+input:focus-visible,select:focus-visible,button:focus-visible{outline:3px solid var(--em);outline-offset:2px}
+.row{display:grid;gap:12px;grid-template-columns:repeat(auto-fit,minmax(140px,1fr))}
+.seg{display:grid;grid-template-columns:1fr 1fr;border:2px solid var(--line);border-radius:4px;overflow:hidden}
+.seg input{position:absolute;opacity:0;width:1px;height:1px}
+.seg label{display:flex;align-items:center;justify-content:center;min-height:44px;cursor:pointer;font-weight:600;text-align:center;padding:6px}
+.seg label+input+label{border-left:2px solid var(--line)}
+.seg input:checked+label{background:var(--ink);color:var(--bg)}
+.seg input:focus-visible+label{outline:3px solid var(--em);outline-offset:-3px}
+.chk{display:flex;gap:10px;align-items:flex-start;font-weight:400}
+.chk input{width:22px;height:22px;min-height:0;margin-top:2px;flex:none;accent-color:var(--em)}
+details{border-top:2px dashed var(--line);padding-top:10px}
+summary{cursor:pointer;font-weight:600;min-height:32px}
+details .row,details label{margin-top:10px}
+#tot{background:var(--pk);color:var(--pkInk);padding:18px 16px;border-bottom:2px solid var(--line)}
+#tot .k{font-size:15px;font-weight:600}
+#tot .big{font-size:clamp(36px,7vw,56px);font-weight:800;line-height:1.05;font-variant-numeric:tabular-nums}
+#tot .sub{font-size:14px;margin-top:6px}
+.err{color:#c4002b;font-weight:600}
+.facts{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));border-bottom:2px solid var(--line)}
+.facts div{padding:10px 16px;border-right:1px solid var(--line)}
+.facts b{display:block;font-size:20px;font-variant-numeric:tabular-nums}
+.facts span{font-size:13px;color:var(--mut)}
+ul.bars{list-style:none;margin:0;padding:8px 16px 4px}
+.bars li{padding:10px 0;border-bottom:1px solid color-mix(in srgb,var(--line) 30%,transparent)}
+.bars .t{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;font-weight:600}
+.bars .t span:last-child{font-variant-numeric:tabular-nums}
+.bars .bar{height:10px;background:var(--soft);border-radius:2px;margin:6px 0 4px}
+.bars .bar i{display:block;height:100%;background:var(--em);border-radius:2px}
+.bars .bar i.lq{background:var(--ink)}
+.bars .f{font-size:13px;color:var(--mut)}
+.act{display:flex;gap:10px;flex-wrap:wrap;padding:12px 16px 16px}
+button{font:inherit;font-weight:600;min-height:44px;padding:8px 16px;border:2px solid var(--line);border-radius:4px;background:var(--ink);color:var(--bg);cursor:pointer}
+button.alt{background:transparent;color:var(--ink)}
+.note{background:var(--soft);padding:14px 16px;font-size:14px;border-top:2px solid var(--line)}
+.note p{margin:0 0 8px}.note p:last-child{margin:0}
+section.info{max-width:1240px;margin:0 auto;padding:0 16px 40px;display:grid;gap:20px;grid-template-columns:repeat(auto-fit,minmax(280px,1fr))}
+section.info h2{font-size:22px;margin:0 0 8px;font-weight:800}
+.vac{display:grid;gap:4px}
+.vac div{display:grid;grid-template-columns:7em minmax(0,1fr) 3em;gap:8px;align-items:center;font-size:14px}
+.vac i{display:block;height:14px;background:var(--em);border-radius:2px}
+#lead{background:#0a0a0a;color:#eafff4;padding:18px 16px;border-top:2px solid var(--line)}
+#lead h3{margin:0 0 4px;font-size:22px;font-weight:800;line-height:1.15}
+#lead p{margin:0 0 12px;font-size:15px}
+#lead button{background:var(--em);color:#04140d;border-color:var(--em)}
+#lf{display:grid;gap:12px;margin-top:14px}
+#lf[hidden],#lead[hidden]{display:none}
+#lf input:not([type=checkbox]){background:#fff;color:#0a0a0a;border-color:#fff}
+#lf small{color:#a9c7b8}
+#lout a{display:inline-flex;align-items:center;min-height:44px;padding:8px 16px;border-radius:4px;background:#25d366;color:#04140d;font-weight:800;text-decoration:none}
+#lout p{margin:8px 0 0}
+#lead.hot{background:var(--em);color:#04140d}#lead.hot button{background:#0a0a0a;color:#eafff4;border-color:#0a0a0a}#lead.hot small{color:#04140d}
+footer{background:#0a0a0a;color:#eafff4;padding:20px 16px;font-size:14px}
+footer p{max-width:1240px;margin:0 auto}
+@media(prefers-reduced-motion:no-preference){.bars .bar i{transition:width .3s}}
+</style>
+</head>
+<body>
+<header><div class="w">
+<h1>¿Cuánto te deben pagar al salir de tu trabajo?</h1>
+<p>Calcula tu finiquito o tu liquidación según la Ley Federal del Trabajo, con aguinaldo, vacaciones, prima vacacional, prima de antigüedad e indemnización.</p>
+</div></header>
+
+<main>
+<div class="box">
+<h2>Tus datos</h2>
+<form id="f" novalidate>
+<label>Salario
+<input id="sal" type="number" inputmode="decimal" min="0" step="0.01" value="12000">
+</label>
+<div class="seg" role="radiogroup" aria-label="Periodo del salario">
+<input type="radio" name="per" id="perM" value="m" checked><label for="perM">Mensual</label>
+<input type="radio" name="per" id="perD" value="d"><label for="perD">Diario</label>
+</div>
+<div class="row">
+<label>Fecha de ingreso<input id="ini" type="date" value="2022-03-01"></label>
+<label>Fecha de salida<input id="fin" type="date"></label>
+</div>
+<label>¿Por qué terminó la relación?
+<select id="mot">
+<option value="ren">Renuncia voluntaria (finiquito)</option>
+<option value="des">Despido injustificado (liquidación)</option>
+</select>
+</label>
+<label class="chk" id="c20w"><input type="checkbox" id="c20"><span>Sumar 20 días por año trabajado<br><small>Solo procede si el patrón se niega a reinstalarte (arts. 49 y 50 LFT) o si tú rescindes por culpa del patrón (art. 52).</small></span></label>
+<details>
+<summary>Ajustes opcionales</summary>
+<div class="row">
+<label>Días de aguinaldo<input id="agD" type="number" min="15" step="1" value="15"><small>Mínimo legal: 15</small></label>
+<label>Prima vacacional %<input id="pvP" type="number" min="25" step="1" value="25"><small>Mínimo legal: 25%</small></label>
+</div>
+<div class="row">
+<label>Vacaciones no tomadas de años anteriores<input id="vPen" type="number" min="0" step="1" value="0"><small>En días</small></label>
+<label>Días trabajados sin pagar<input id="dPen" type="number" min="0" step="1" value="0"><small>Desde tu último pago</small></label>
+</div>
+<label>Zona del salario mínimo
+<select id="zona"><option value="g">Resto del país</option><option value="f">Zona libre de la frontera norte</option></select>
+<small>Solo cambia el tope de la prima de antigüedad.</small>
+</label>
+</details>
+</form>
+</div>
+
+<div class="box" id="res" aria-live="polite">
+<div id="tot"></div>
+<div class="facts" id="facts"></div>
+<ul class="bars" id="bars"></ul>
+<div class="act"><button type="button" id="cp">Copiar desglose</button><button type="button" class="alt" id="rs">Restablecer</button><span id="msg" class="hint" role="status"></span></div>
+<div id="lead" hidden>
+<h3 id="lh">¿Tienes dudas sobre tu pago?</h3>
+<p id="lp">Te ponemos en contacto con un abogado laboral que revise tu caso y tu cálculo.</p>
+<button type="button" id="lb" aria-expanded="false" aria-controls="lf">Quiero que revisen mi caso</button>
+<form id="lf" hidden novalidate>
+<label>Tu nombre<input id="lNom" type="text" autocomplete="name" maxlength="60"></label>
+<div class="row">
+<label>Tu WhatsApp<input id="lTel" type="tel" inputmode="tel" autocomplete="tel" maxlength="20" placeholder="10 dígitos"></label>
+<label>Ciudad<input id="lCd" type="text" autocomplete="address-level2" maxlength="40"></label>
+</div>
+<label class="chk"><input type="checkbox" id="lOk"><span>Acepto que mis datos y mi cálculo se compartan con un abogado laboral para que me contacte.<br><small>Solo se usan para eso. Puedes pedir que se borren cuando quieras.</small></span></label>
+<button type="submit">Continuar</button>
+<div id="lout" role="status"></div>
+</form>
+</div>
+<div class="note">
+<p><b>Es una estimación orientativa, no asesoría legal.</b> Las cantidades son brutas: tu patrón puede retener ISR, y tu contrato puede darte prestaciones mayores a las de la ley.</p>
+<p>No incluye salarios caídos, horas extra, reparto de utilidades ni descuentos. Si te despidieron, tienes 2 meses para demandar; antes de firmar, consulta a un abogado laboral o a la Procuraduría Federal de la Defensa del Trabajo (Profedet), que es gratuita.</p>
+</div>
+</div>
+</main>
+
+<section class="info">
+<div>
+<h2>Finiquito o liquidación</h2>
+<p><b>Finiquito</b> es lo que te toca siempre que termina el trabajo, aunque renuncies: la parte proporcional de aguinaldo, vacaciones y prima vacacional, más lo que te deban de salario.</p>
+<p><b>Liquidación</b> es el finiquito más la indemnización por despido injustificado: 3 meses de salario integrado (art. 48) y la prima de antigüedad de 12 días por año (art. 162). Si renuncias, la prima de antigüedad solo se paga con 15 años o más.</p>
+</div>
+<div>
+<h2>Vacaciones dignas (desde 2023)</h2>
+<div class="vac" id="vac"></div>
+<p class="hint">Días de vacaciones por año trabajado, art. 76 LFT.</p>
+</div>
+<div>
+<h2>Cifras que usa la calculadora</h2>
+<p>Salario mínimo diario 2026: $315.04, o $440.87 en la frontera norte. Para 2027 se aprobó un alza de 10.5% (5% en la frontera): unos $348.12 y $462.91. La prima de antigüedad se topa en el doble del salario mínimo del año de tu salida.</p>
+<p>Salario mensual ÷ 30 = salario diario. El salario integrado suma la parte diaria de aguinaldo y prima vacacional.</p>
+</div>
+</section>
+
+<footer><p>Hecho con la Ley Federal del Trabajo, arts. 48, 50, 76, 80, 87, 89 y 162. Cifras revisadas en diciembre de 2026.</p></footer>
+
+<script>
+{
+const $=i=>document.getElementById(i);
+const SM={2026:{g:315.04,f:440.87},2027:{g:348.12,f:462.91}};
+const mx=n=>n.toLocaleString('es-MX',{style:'currency',currency:'MXN'});
+const nf=(n,d=2)=>n.toLocaleString('es-MX',{maximumFractionDigits:d});
+const vacDias=n=>n<=0?0:n<=5?10+2*n:22+2*Math.floor((n-6)/5);
+const pd=s=>{if(!s)return null;const[y,m,d]=s.split('-').map(Number);return new Date(y,m-1,d)};
+const iso=d=>`${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`;
+const DAY=864e5,days=(a,b)=>Math.round((b-a)/DAY)+1;
+const num=(id,min=0)=>{const v=parseFloat($(id).value);return isFinite(v)?Math.max(min,v):min};
+const today=new Date();today.setHours(0,0,0,0);
+const defs={sal:'12000',ini:'2022-03-01',fin:iso(today),mot:'ren',agD:'15',pvP:'25',vPen:'0',dPen:'0',zona:'g'};
+if(!$('fin').value)$('fin').value=defs.fin;
+$('vac').innerHTML=[1,2,3,4,5,10,15,20,25,30].map((y,i,a)=>{const lab=y<=5?`${y}º año`:`${a[i-1]+1}–${y} años`;const d=vacDias(y);return`<div><span>${lab}</span><i style="width:${d/32*100}%"></i><b>${d}</b></div>`}).join('');
+let last='';
+function calc(){
+  const sal=num('sal'),diario=$('perD').checked?sal:sal/30;
+  const a=pd($('ini').value),b=pd($('fin').value),mot=$('mot').value;
+  $('c20w').style.display=mot==='des'?'flex':'none';
+  $('lead').classList.toggle('hot',mot==='des');$('lh').textContent=mot==='des'?'¿Te despidieron? No firmes nada todavía':'¿Tienes dudas sobre tu pago?';
+  if(!sal||!a||!b||b<a){$('tot').innerHTML=`<div class="k">Total estimado</div><div class="big">—</div><div class="sub err">${!sal?'Escribe tu salario.':'Revisa las fechas: la salida debe ser después del ingreso.'}</div>`;$('facts').innerHTML='';$('bars').innerHTML='';last='';return}
+  const agD=num('agD',15),pv=num('pvP',25)/100,vacPen=num('vPen'),dPen=num('dPen');
+  // antigüedad
+  let yrs=b.getFullYear()-a.getFullYear();
+  let ann=new Date(a.getFullYear()+yrs,a.getMonth(),a.getDate());
+  if(ann>b){yrs--;ann=new Date(a.getFullYear()+yrs,a.getMonth(),a.getDate())}
+  const totDays=days(a,b),antig=totDays/365;
+  const curDays=Math.min(days(ann,b),365);
+  const vacAnio=vacDias(yrs+1);
+  const vacProp=vacAnio*Math.min(curDays,365)/365;
+  const vacTot=vacProp+vacPen;
+  // aguinaldo proporcional del año de salida
+  const jan1=new Date(b.getFullYear(),0,1),agDays=days(a>jan1?a:jan1,b);
+  const agProp=agD*agDays/365;
+  const sdi=diario*(1+(agD+vacAnio*pv)/365);
+  const yr=b.getFullYear(),sm=(SM[yr]||SM[yr<2026?2026:2027])[$('zona').value];
+  const topeSal=Math.min(diario,2*sm);
+  const items=[
+    {n:'Salario pendiente',v:dPen*diario,f:`${nf(dPen,0)} días × ${mx(diario)}`},
+    {n:'Aguinaldo proporcional',v:agProp*diario,f:`${agD} días × ${agDays} de ${365} días trabajados en ${yr} = ${nf(agProp)} días × ${mx(diario)}`},
+    {n:'Vacaciones',v:vacTot*diario,f:`${nf(vacProp)} días proporcionales (${vacAnio} por tu ${yrs+1}º año × ${curDays}/365)${vacPen?` + ${vacPen} pendientes`:''} × ${mx(diario)}`},
+    {n:'Prima vacacional',v:vacTot*diario*pv,f:`${Math.round(pv*100)}% de las vacaciones`}
+  ];
+  const fin=items.reduce((s,i)=>s+i.v,0);
+  const liq=[];
+  if(mot==='des'){
+    liq.push({n:'Indemnización de 3 meses',v:90*sdi,f:`90 días × salario integrado ${mx(sdi)}`,lq:1});
+    if($('c20').checked)liq.push({n:'20 días por año',v:20*antig*sdi,f:`20 días × ${nf(antig)} años × ${mx(sdi)}`,lq:1});
+    liq.push({n:'Prima de antigüedad',v:12*antig*topeSal,f:`12 días × ${nf(antig)} años × ${mx(topeSal)}${topeSal<diario?' (tope: 2 salarios mínimos)':''}`,lq:1});
+  }else if(antig>=15){
+    liq.push({n:'Prima de antigüedad',v:12*antig*topeSal,f:`Por 15 años o más: 12 días × ${nf(antig)} años × ${mx(topeSal)}`,lq:1});
+  }
+  const all=items.concat(liq).filter(i=>i.v>0),total=all.reduce((s,i)=>s+i.v,0),max=Math.max(...all.map(i=>i.v),1);
+  const kind=mot==='des'?'Liquidación':'Finiquito';
+  $('tot').innerHTML=`<div class="k">${mot==='des'?'Liquidación estimada':'Finiquito estimado'}</div><div class="big">${mx(total)}</div><div class="sub">${mot==='des'?`Finiquito ${mx(fin)} + indemnización ${mx(total-fin)}`:'Antes de impuestos'}</div>`;
+  $('facts').innerHTML=[[`${yrs} años ${Math.floor((curDays-1)/30.4)} meses`,'Antigüedad'],[mx(diario),'Salario diario'],[mx(sdi),'Salario integrado']].map(([b,s])=>`<div><b>${b}</b><span>${s}</span></div>`).join('');
+  $('bars').innerHTML=all.map(i=>`<li><div class="t"><span>${i.n}</span><span>${mx(i.v)}</span></div><div class="bar"><i class="${i.lq?'lq':''}" style="width:${i.v/max*100}%"></i></div><div class="f">${i.f}</div></li>`).join('');
+  last=`${mot==='des'?'Liquidación estimada':'Finiquito estimado'}: ${mx(total)}\n`+all.map(i=>`- ${i.n}: ${mx(i.v)} (${i.f})`).join('\n')+`\nEstimación orientativa, no sustituye asesoría legal.`;
+}
+const WA=''; // número de WhatsApp que recibe los casos, con 52 al inicio, por ejemplo '5215512345678'
+$('lb').addEventListener('click',()=>{const f=$('lf'),o=f.hidden;f.hidden=!o;$('lb').setAttribute('aria-expanded',o);if(o)$('lNom').focus()});
+$('lf').addEventListener('submit',e=>{e.preventDefault();
+  const nom=$('lNom').value.trim(),tel=$('lTel').value.replace(/\D/g,''),cd=$('lCd').value.trim(),out=$('lout');
+  const err=!nom?'Escribe tu nombre.':tel.length<10?'Escribe tu WhatsApp a 10 dígitos.':!cd?'Escribe tu ciudad.':!$('lOk').checked?'Marca la casilla para aceptar.':!last?'Primero completa tu cálculo arriba.':'';
+  if(err){out.innerHTML=`<p class="err" style="color:#ffd6e0">${err}</p>`;return}
+  if(!WA){out.innerHTML='<p>Estamos preparando este servicio. Mientras tanto, la <a href="https://www.gob.mx/profedet" style="color:inherit">Profedet</a> te asesora gratis.</p>';return}
+  const txt=`Hola, quiero que un abogado revise mi caso.\nNombre: ${nom}\nWhatsApp: ${tel}\nCiudad: ${cd}\nMotivo: ${$('mot').selectedOptions[0].text}\nIngreso: ${$('ini').value} · Salida: ${$('fin').value}\n\n${last}`;
+  const a=document.createElement('a');a.href=`https://wa.me/${WA}?text=${encodeURIComponent(txt)}`;a.target='_blank';a.rel='noopener';a.textContent='Enviar mi caso por WhatsApp';
+  out.replaceChildren(a);const p=document.createElement('p');p.textContent='Se abrirá WhatsApp con tu caso ya escrito. Solo presiona enviar.';out.append(p)});
+$('f').addEventListener('input',calc);$('f').addEventListener('change',calc);
+$('f').addEventListener('submit',e=>e.preventDefault());
+$('cp').addEventListener('click',async()=>{try{await navigator.clipboard.writeText(last);$('msg').textContent='Copiado'}catch{$('msg').textContent='No se pudo copiar'}setTimeout(()=>$('msg').textContent='',2500)});
+$('rs').addEventListener('click',()=>{for(const k in defs)$(k).value=defs[k];$('perM').checked=true;$('c20').checked=false;calc()});
+addEventListener('DOMContentLoaded',calc);calc();
+}
+</script>
+<script type="module">const h=self.claude?.hot,$=i=>document.getElementById(i),v=e=>/checkbox|radio/.test(e.type)?e.checked:e.value,was={},t={},L=new Promise(r=>addEventListener('DOMContentLoaded',r)).then(()=>document.querySelectorAll('input,textarea,select').forEach(e=>{if(/^[cr]|-o/.test(e.type)||!/[^a-z](file|select-m.*|pass(wd|words?|code|phrase|port)?|pwd|[a-z]*(secret|token)|(api|private)[\W_]*keys?|cc(n.*)?|(credit|debit)?card(n.*)?|cv[vc]|security[\W_]*(code|num.*)|ssn|iban|pin(code)?|t?otp|(account|routing)[\W_]*n(um(ber)?|o)|one-time)[^a-z]/i.test(['',e.type,e.id,e.name,e.autocomplete,e.ariaLabel,e.placeholder,e.labels?.[0]?.textContent,''].join().replace(/[A-Z]+/g,c=>' '+c)))was[e.id]=v(e)}));let n=0;for(const x of['keydown','pointerdown'])addEventListener(x,e=>e.isTrusted&&(n=0),true);addEventListener('input',e=>{t[e.target.id]=1;h?.snapshot(()=>({_:Object.keys(t).filter(i=>i in was&&$(i)).map(i=>[i,was[i],v($(i))]),n:n+1}))},true);h?.ready(async d=>{await L;if((n=d.n|0)<9)d._?.forEach(([i,a,b])=>{const e=$(i),c=e&&v(e);if(e&&was[i]===a&&c!==b)if(b===!!b)e.click();else if(e.value=b,e.value!==b)e.value=c;else for(const x of['input','change'])e.dispatchEvent(new Event(x,{bubbles:true}))})})</script>
+</body>
+</html>

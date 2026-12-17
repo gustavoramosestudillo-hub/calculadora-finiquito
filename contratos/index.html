@@ -4,6 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Generador de contratos gratis: renta, compraventa de auto y carta poder</title>
+<meta name="claude:search" content="Generador de contratos para México: contrato de arrendamiento de casa, compraventa de auto usado y carta poder simple. La persona llena un formulario, ve el documento en vivo con las cantidades en letra y lo descarga en PDF para firmar. Diseño de bloques verde esmeralda, rosa y negro con una hoja blanca de vista previa.">
 <meta name="description" content="Llena un formulario y descarga en PDF tu contrato de arrendamiento, tu contrato de compraventa de vehículo usado o tu carta poder simple, con formato para México.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400;600;800&family=Source+Serif+4:wght@400;700&display=swap" rel="stylesheet">
@@ -312,7 +313,7 @@ function render(){
   const html=tpl[T]();
   $('doc').innerHTML=html;
   const n=[...new Set(falt)].length;
-  $('falt').textContent=n?`Te faltan ${n} dato${n>1?'s':''} (en rojo en la vista previa).`:'Listo: tu documento está completo.';
+  $('falt').textContent=n?`Te faltan ${n} dato${n>1?'s':''} (en rojo). Si descargas así, quedarán espacios para llenar a mano.`:'Listo: tu documento está completo.';
   document.querySelectorAll('[data-if]').forEach(e=>e.hidden=!F.elements[e.dataset.if].checked);
   save();
 }
@@ -327,13 +328,12 @@ function setT(t){
 document.querySelectorAll('.tabs button').forEach(b=>b.onclick=()=>setT(b.dataset.t));
 F.addEventListener('input',render);F.addEventListener('change',render);
 $('pdf').onclick=()=>{
-  if(falt.length&&!confirm('Faltan datos: quedarán espacios en blanco para llenar a mano. ¿Descargar así?'))return;
   const p=$('printDoc');p.innerHTML=$('doc').innerHTML;
   p.querySelectorAll('.f').forEach(s=>s.textContent='\u00a0'.repeat(28));
   const old=document.title;document.title={renta:'Contrato de arrendamiento',auto:'Contrato de compraventa de vehiculo',poder:'Carta poder'}[T];
   window.print();document.title=old;
 };
-$('clr').onclick=()=>{if(confirm('¿Borrar todos los datos?')){localStorage.removeItem(KEY);F.reset();render()}};
+let armed=0;$('clr').onclick=()=>{if(!armed){armed=1;$('clr').textContent='¿Seguro? Toca otra vez';setTimeout(()=>{armed=0;$('clr').textContent='Borrar datos'},4000);return}armed=0;$('clr').textContent='Borrar datos';try{localStorage.removeItem(KEY)}catch(e){}F.reset();render()};
 const h=location.hash.slice(1);
 if(!F.elements.g_fecha.value){const d=new Date();F.elements.g_fecha.value=d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')}
 load();

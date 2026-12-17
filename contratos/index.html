@@ -1,0 +1,345 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Generador de contratos gratis: renta, compraventa de auto y carta poder</title>
+<meta name="description" content="Llena un formulario y descarga en PDF tu contrato de arrendamiento, tu contrato de compraventa de vehículo usado o tu carta poder simple, con formato para México.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400;600;800&family=Source+Serif+4:wght@400;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#04140d);--ink:light-dark(#0a0a0a,#eafff4);--em:#00a86b;--pk:light-dark(#ffd6e0,#3a1a24);--pkInk:light-dark(#0a0a0a,#ffd6e0);--line:light-dark(#0a0a0a,#2f5a47);--soft:light-dark(#f3faf6,#0a2419);--mut:light-dark(#3d4a44,#a9c7b8)}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Schibsted Grotesk",system-ui,sans-serif;overflow-x:clip}
+header{background:var(--em);color:#04140d;padding:28px 16px 24px}
+.w{max-width:1240px;margin:0 auto}
+h1{font-weight:800;font-size:clamp(32px,6vw,52px);line-height:1.05;margin:0 0 10px}
+header p{margin:0;max-width:62ch;font-size:17px}
+.tabs{max-width:1240px;margin:20px auto 0;padding:0 16px;display:grid;gap:0;grid-template-columns:repeat(3,minmax(0,1fr))}
+.tabs button{border-radius:0;background:var(--bg);color:var(--ink);font-weight:800;padding:12px 8px;min-height:56px;line-height:1.2}
+.tabs button+button{border-left:0}
+.tabs button:first-child{border-radius:6px 0 0 6px}.tabs button:last-child{border-radius:0 6px 6px 0}
+.tabs button[aria-selected=true]{background:var(--ink);color:var(--bg)}
+.tabs small{display:block;font-weight:400;font-size:12px;color:inherit;opacity:.8}
+main{max-width:1240px;margin:0 auto;padding:20px 16px 40px;display:grid;gap:20px;grid-template-columns:minmax(0,1fr)}
+@media(min-width:900px){main{grid-template-columns:minmax(0,5fr) minmax(0,6fr);align-items:start}#prev{position:sticky;top:16px}}
+.box{border:2px solid var(--line);border-radius:6px;overflow:hidden}
+.box h2{margin:0;font-size:20px;font-weight:800;padding:12px 16px;border-bottom:2px solid var(--line)}
+form{padding:16px;display:grid;gap:14px}
+[data-for]{display:grid;gap:18px}
+fieldset{border:0;border-top:2px dashed var(--line);margin:0;padding:10px 0 0;display:grid;gap:12px}
+fieldset:first-child{border-top:0;padding-top:0}
+legend{font-weight:800;font-size:17px;padding:0 8px 0 0}
+label{display:grid;gap:4px;font-weight:600;font-size:15px}
+small,.hint{font-weight:400;color:var(--mut);font-size:13px}
+input,select,textarea{font:inherit;font-size:16px;min-height:44px;padding:8px 10px;border:2px solid var(--line);border-radius:4px;background:var(--bg);color:var(--ink);width:100%}
+textarea{min-height:70px;resize:vertical}
+input:focus-visible,select:focus-visible,textarea:focus-visible,button:focus-visible{outline:3px solid var(--em);outline-offset:2px}
+.row{display:grid;gap:12px;grid-template-columns:repeat(auto-fit,minmax(150px,1fr))}
+.chk{display:flex;gap:10px;align-items:flex-start;font-weight:400}
+.chk input{width:22px;height:22px;min-height:0;margin-top:2px;flex:none;accent-color:var(--em)}
+button{font:inherit;font-weight:600;min-height:44px;padding:8px 16px;border:2px solid var(--line);border-radius:4px;background:var(--ink);color:var(--bg);cursor:pointer}
+button.go{background:var(--em);color:#04140d;border-color:var(--line);font-weight:800}
+button.alt{background:transparent;color:var(--ink)}
+.act{display:flex;gap:10px;flex-wrap:wrap;padding:12px 16px;border-bottom:2px solid var(--line);background:var(--pk);color:var(--pkInk);align-items:center}
+.act p{margin:0;flex:1 1 220px;font-size:14px}
+.paper{background:#fff;color:#111;padding:28px 24px;max-height:75vh;overflow:auto;font:15px/1.6 "Source Serif 4",Georgia,serif}
+.doc h3{text-align:center;font-size:17px;margin:0 0 18px;text-transform:uppercase;letter-spacing:.02em}
+.doc h4{font-size:15px;margin:18px 0 6px;text-transform:uppercase}
+.doc p{margin:0 0 10px;text-align:justify}
+.doc .f{color:#b00030;background:#fff0f3;border-bottom:1px dashed #b00030;padding:0 2px}
+.doc .firmas{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:40px 24px;margin-top:56px;text-align:center}
+.doc .firmas div{border-top:1px solid #111;padding-top:6px;font-size:14px}
+.note{background:var(--soft);padding:14px 16px;font-size:14px;border-top:2px solid var(--line)}
+.note p{margin:0 0 8px}.note p:last-child{margin:0}
+section.info{max-width:1240px;margin:0 auto;padding:0 16px 40px;display:grid;gap:20px;grid-template-columns:repeat(auto-fit,minmax(280px,1fr))}
+section.info h2{font-size:22px;margin:0 0 8px;font-weight:800}
+section.info a,footer a{color:inherit}
+footer{background:#0a0a0a;color:#eafff4;padding:20px 16px;font-size:14px}
+footer p{max-width:1240px;margin:0 auto}
+[hidden]{display:none!important}
+#printDoc{display:none}
+@media print{
+  @page{size:letter;margin:2.2cm 2cm}
+  body>*:not(#printDoc){display:none!important}
+  #printDoc{display:block;font:12pt/1.55 "Source Serif 4",Georgia,serif;color:#000;background:#fff}
+  #printDoc .f{background:none;color:#000;border-bottom:1px solid #000}
+  .doc .firmas{break-inside:avoid;grid-template-columns:1fr 1fr}
+}
+</style>
+</head>
+<body>
+<header><div class="w">
+<h1>Tu contrato listo en 5 minutos</h1>
+<p>Elige el documento, llena tus datos y descárgalo en PDF para imprimir y firmar. Formatos pensados para México.</p>
+</div></header>
+
+<div class="tabs" role="tablist" aria-label="Tipo de documento">
+<button role="tab" data-t="renta" aria-selected="true">Contrato de renta<small>Casa o departamento</small></button>
+<button role="tab" data-t="auto" aria-selected="false">Compraventa de auto<small>Vehículo usado</small></button>
+<button role="tab" data-t="poder" aria-selected="false">Carta poder<small>Trámites y cobros</small></button>
+</div>
+
+<main>
+<div class="box">
+<h2 id="ft">Tus datos</h2>
+<form id="f" novalidate autocomplete="off">
+
+<!-- RENTA -->
+<div data-for="renta">
+<fieldset><legend>Quién renta (arrendador)</legend>
+<label>Nombre completo<input name="r_ador"></label>
+<label>Domicilio<input name="r_ador_dom"></label>
+</fieldset>
+<fieldset><legend>Quién va a vivir ahí (arrendatario)</legend>
+<label>Nombre completo<input name="r_tario"></label>
+<label>Identificación <small>Tipo y número, por ejemplo INE 1234567890</small><input name="r_tario_id"></label>
+</fieldset>
+<fieldset><legend>El inmueble</legend>
+<label>Dirección completa<textarea name="r_inm"></textarea></label>
+<label>Qué incluye <small>Opcional: muebles, estacionamiento, etc.</small><input name="r_incl"></label>
+</fieldset>
+<fieldset><legend>Dinero y plazo</legend>
+<div class="row">
+<label>Renta mensual ($)<input name="r_renta" type="number" inputmode="decimal" min="0" step="0.01"></label>
+<label>Depósito en garantía ($)<input name="r_dep" type="number" inputmode="decimal" min="0" step="0.01"></label>
+</div>
+<div class="row">
+<label>Inicia el<input name="r_ini" type="date"></label>
+<label>Dura (meses)<input name="r_meses" type="number" min="1" value="12"></label>
+<label>Días para pagar <small>contados desde el día 1</small><input name="r_dia" type="number" min="1" max="15" value="5"></label>
+</div>
+<label>Forma de pago<select name="r_forma"><option>transferencia bancaria</option><option>depósito bancario</option><option>efectivo contra recibo</option></select></label>
+<label>Servicios que paga el arrendatario<input name="r_serv" value="luz, agua, gas, internet y teléfono"></label>
+<label class="chk"><input type="checkbox" name="r_mascotas"> Se permiten mascotas</label>
+<label class="chk"><input type="checkbox" name="r_fiador_on"> Hay fiador u obligado solidario</label>
+<div class="row" data-if="r_fiador_on" hidden>
+<label>Nombre del fiador<input name="r_fiador"></label>
+<label>Domicilio del fiador<input name="r_fiador_dom"></label>
+</div>
+</fieldset>
+</div>
+
+<!-- AUTO -->
+<div data-for="auto" hidden>
+<fieldset><legend>Quién vende</legend>
+<label>Nombre completo<input name="a_vend"></label>
+<label>Identificación <small>Tipo y número</small><input name="a_vend_id"></label>
+<label>Domicilio<input name="a_vend_dom"></label>
+</fieldset>
+<fieldset><legend>Quién compra</legend>
+<label>Nombre completo<input name="a_comp"></label>
+<label>Identificación <small>Tipo y número</small><input name="a_comp_id"></label>
+<label>Domicilio<input name="a_comp_dom"></label>
+</fieldset>
+<fieldset><legend>El vehículo</legend>
+<div class="row">
+<label>Marca<input name="a_marca"></label>
+<label>Modelo / línea<input name="a_modelo"></label>
+<label>Año<input name="a_anio" type="number" min="1950" max="2028"></label>
+</div>
+<div class="row">
+<label>Color<input name="a_color"></label>
+<label>Placas<input name="a_placas"></label>
+<label>Kilometraje<input name="a_km" type="number" min="0"></label>
+</div>
+<label>Número de serie (NIV) <small>17 caracteres, viene en la factura y la tarjeta de circulación</small><input name="a_serie" maxlength="17" style="text-transform:uppercase"></label>
+<div class="row">
+<label>Número de motor<input name="a_motor"></label>
+<label>Factura número<input name="a_fact"></label>
+</div>
+</fieldset>
+<fieldset><legend>Precio y entrega</legend>
+<div class="row">
+<label>Precio ($)<input name="a_precio" type="number" inputmode="decimal" min="0" step="0.01"></label>
+<label>Forma de pago<select name="a_forma"><option>transferencia bancaria</option><option>efectivo</option><option>cheque certificado</option></select></label>
+</div>
+<div class="row">
+<label>Fecha de entrega<input name="a_fecha" type="date"></label>
+<label>Hora de entrega<input name="a_hora" type="time" value="12:00"></label>
+</div>
+<label>Ciudad donde se firma<input name="a_lugar"></label>
+</fieldset>
+</div>
+
+<!-- PODER -->
+<div data-for="poder" hidden>
+<fieldset><legend>Quién da el poder (otorgante)</legend>
+<label>Nombre completo<input name="p_otorg"></label>
+<label>Domicilio<input name="p_otorg_dom"></label>
+</fieldset>
+<fieldset><legend>Quién lo recibe (apoderado)</legend>
+<label>Nombre completo<input name="p_apod"></label>
+</fieldset>
+<fieldset><legend>Para qué</legend>
+<label>Ante quién <small>Por ejemplo: IMSS, SAT, Secretaría de Movilidad, mi banco</small><input name="p_ante"></label>
+<label>Trámite que va a hacer<textarea name="p_tramite" placeholder="recoger mi tarjeta de circulación, firmar los documentos necesarios y recibir la documentación correspondiente"></textarea></label>
+<label>Vence el <small>Opcional</small><input name="p_vence" type="date"></label>
+</fieldset>
+<fieldset><legend>Testigos</legend>
+<div class="row">
+<label>Testigo 1<input name="p_t1"></label>
+<label>Testigo 2<input name="p_t2"></label>
+</div>
+</fieldset>
+</div>
+
+<fieldset><legend>Firma</legend>
+<div class="row">
+<label>Ciudad y estado<input name="g_lugar" placeholder="Puebla, Puebla"></label>
+<label>Fecha de firma<input name="g_fecha" type="date"></label>
+</div>
+</fieldset>
+</form>
+</div>
+
+<div class="box" id="prev">
+<h2>Vista previa</h2>
+<div class="act">
+<p id="falt"></p>
+<button class="go" id="pdf" type="button">Descargar PDF</button>
+<button class="alt" id="clr" type="button">Borrar datos</button>
+</div>
+<div class="paper"><div class="doc" id="doc"></div></div>
+<div class="note">
+<p><b>Cómo guardar el PDF:</b> al presionar el botón se abre la ventana de impresión. Elige “Guardar como PDF” como impresora.</p>
+<p>Tus datos no salen de tu navegador: no se envían ni se guardan en ningún servidor.</p>
+</div>
+</div>
+</main>
+
+<section class="info">
+<div><h2>¿Esto sirve legalmente?</h2><p>Un contrato privado firmado por ambas partes obliga a quienes lo firman. Para la carta poder simple, la ley pide la firma de dos testigos. Estos formatos son modelos generales: si tu caso es complejo o hay mucho dinero de por medio, pide que un abogado lo revise o acude a un notario.</p></div>
+<div><h2>Antes de firmar</h2><p>Revisa identificaciones originales, que la factura y la tarjeta de circulación coincidan con el número de serie, y consulta el vehículo en el REPUVE. En la renta, haz un inventario con fotos del estado del inmueble el día de la entrega.</p></div>
+<div><h2>Otras herramientas</h2><p><a href="../">Calculadora de finiquito y liquidación</a>: calcula cuánto te deben pagar al salir de tu trabajo.</p></div>
+</section>
+
+<footer><p>Modelos basados en el Código Civil Federal (arrendamiento, arts. 2398 y siguientes; compraventa, arts. 2248 y siguientes; mandato, arts. 2546 y 2556). Cada estado tiene su propio Código Civil con reglas parecidas. No sustituye la asesoría de un abogado.</p></footer>
+
+<div id="printDoc" class="doc"></div>
+
+<script>
+{
+const $=i=>document.getElementById(i);
+const F=$('f');
+let T='renta';
+const KEY='contratos.v1';
+
+// ---------- números y fechas en letras ----------
+const U=['','uno','dos','tres','cuatro','cinco','seis','siete','ocho','nueve','diez','once','doce','trece','catorce','quince','dieciséis','diecisiete','dieciocho','diecinueve','veinte','veintiuno','veintidós','veintitrés','veinticuatro','veinticinco','veintiséis','veintisiete','veintiocho','veintinueve'];
+const D=['','','','treinta','cuarenta','cincuenta','sesenta','setenta','ochenta','noventa'];
+const C=['','ciento','doscientos','trescientos','cuatrocientos','quinientos','seiscientos','setecientos','ochocientos','novecientos'];
+function cien(n){if(n===100)return'cien';const c=Math.floor(n/100),r=n%100;let s=C[c];if(r){s+=(s?' ':'')+(r<30?U[r]:D[Math.floor(r/10)]+(r%10?' y '+U[r%10]:''))}return s}
+function mil(n){const m=Math.floor(n/1000),r=n%1000;let s='';if(m)s=m===1?'mil':cien(m).replace(/uno$/,'un')+' mil';if(r)s+=(s?' ':'')+cien(r);return s}
+function letras(n){n=Math.floor(n);if(n===0)return'cero';const mm=Math.floor(n/1e6),r=n%1e6;let s='';if(mm)s=mm===1?'un millón':mil(mm).replace(/uno$/,'un')+' millones';if(r)s+=(s?' ':'')+mil(r);return s}
+function pesos(v){v=+v;if(!(v>0))return null;const e=Math.floor(v),c=Math.round((v-e)*100);const L=letras(e).replace(/uno$/,'un');const de=/(millón|millones)$/.test(L)?' de':'';return '$'+v.toLocaleString('es-MX',{minimumFractionDigits:2,maximumFractionDigits:2})+' ('+(L.charAt(0).toUpperCase()+L.slice(1))+de+' pesos '+String(c).padStart(2,'0')+'/100 M.N.)'}
+const MES=['enero','febrero','marzo','abril','mayo','junio','julio','agosto','septiembre','octubre','noviembre','diciembre'];
+function fecha(s){if(!s)return null;const[y,m,d]=s.split('-').map(Number);return d+' de '+MES[m-1]+' de '+y}
+function sumaMeses(s,k){const[y,m,d]=s.split('-').map(Number);const t=new Date(y,m-1+k,d);t.setDate(t.getDate()-1);return t.getFullYear()+'-'+String(t.getMonth()+1).padStart(2,'0')+'-'+String(t.getDate()).padStart(2,'0')}
+
+// ---------- datos ----------
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+let falt=[];
+function v(name,ph){const el=F.elements[name];const x=el?(el.type==='checkbox'?el.checked:el.value.trim()):'';if(!x){falt.push(ph);return '<span class="f">'+esc(ph)+'</span>'}return esc(x)}
+function raw(name){const el=F.elements[name];return el?(el.type==='checkbox'?el.checked:el.value.trim()):''}
+function fx(val,ph){if(!val){falt.push(ph);return '<span class="f">'+esc(ph)+'</span>'}return esc(val)}
+
+const tpl={
+renta(){
+  const ador=v('r_ador','NOMBRE DEL ARRENDADOR'),tario=v('r_tario','NOMBRE DEL ARRENDATARIO');
+  const ini=raw('r_ini'),meses=+raw('r_meses')||0;
+  const fin=ini&&meses?fecha(sumaMeses(ini,meses)):null;
+  const fiador=raw('r_fiador_on');
+  const incl=raw('r_incl');
+  return `<h3>Contrato de arrendamiento de inmueble para casa habitación</h3>
+<p>Contrato de arrendamiento que celebran, por una parte, <b>${ador}</b>, a quien en lo sucesivo se le denominará “EL ARRENDADOR”, y por la otra, <b>${tario}</b>, a quien en lo sucesivo se le denominará “EL ARRENDATARIO”${fiador?`, con la comparecencia de <b>${v('r_fiador','NOMBRE DEL FIADOR')}</b> como fiador y obligado solidario`:''}, al tenor de las siguientes declaraciones y cláusulas:</p>
+<h4>Declaraciones</h4>
+<p>I. Declara EL ARRENDADOR ser mayor de edad, con domicilio en ${v('r_ador_dom','DOMICILIO DEL ARRENDADOR')}, y tener la facultad legal para dar en arrendamiento el inmueble ubicado en ${v('r_inm','DIRECCIÓN DEL INMUEBLE')} (en adelante, “EL INMUEBLE”)${incl?', el cual incluye '+esc(incl):''}.</p>
+<p>II. Declara EL ARRENDATARIO ser mayor de edad, identificarse con ${v('r_tario_id','IDENTIFICACIÓN')}, y conocer el estado físico de EL INMUEBLE, el cual recibe a su entera satisfacción.</p>
+${fiador?`<p>III. Declara el fiador ser mayor de edad, con domicilio en ${v('r_fiador_dom','DOMICILIO DEL FIADOR')}, y su voluntad de obligarse solidariamente con EL ARRENDATARIO.</p>`:''}
+<h4>Cláusulas</h4>
+<p><b>Primera. Objeto.</b> EL ARRENDADOR da en arrendamiento a EL ARRENDATARIO el uso y goce temporal de EL INMUEBLE, que se destinará exclusivamente a casa habitación.</p>
+<p><b>Segunda. Renta.</b> EL ARRENDATARIO pagará una renta mensual de ${fx(pesos(raw('r_renta')),'MONTO DE LA RENTA')}, por adelantado, dentro de los primeros ${v('r_dia','DÍA')} días de cada mes, mediante ${esc(raw('r_forma'))}. EL ARRENDADOR entregará recibo por cada pago.</p>
+<p><b>Tercera. Plazo.</b> El presente contrato tendrá una vigencia de ${fx(meses?letras(meses).replace(/uno$/,'un')+' ('+meses+') mes'+(meses>1?'es':''):'','PLAZO')} forzoso para ambas partes, del ${fx(fecha(ini),'FECHA DE INICIO')} al ${fx(fin,'FECHA DE TÉRMINO')}. Al terminar, podrá renovarse por escrito.</p>
+<p><b>Cuarta. Depósito.</b> A la firma de este contrato, EL ARRENDATARIO entrega la cantidad de ${fx(pesos(raw('r_dep')),'MONTO DEL DEPÓSITO')} en garantía, que le será devuelta al desocupar EL INMUEBLE, una vez descontados los adeudos de renta o servicios y el costo de los daños que no se deriven del uso normal. El depósito no podrá aplicarse al pago de la última renta.</p>
+<p><b>Quinta. Servicios.</b> Correrá a cargo de EL ARRENDATARIO el pago de ${v('r_serv','SERVICIOS')}. El impuesto predial corresponde a EL ARRENDADOR.</p>
+<p><b>Sexta. Conservación y mejoras.</b> EL ARRENDATARIO conservará EL INMUEBLE en el estado en que lo recibe, salvo el desgaste por el uso normal, y no podrá hacer modificaciones sin consentimiento por escrito de EL ARRENDADOR. Las reparaciones necesarias para conservar EL INMUEBLE en condiciones de habitabilidad corresponden a EL ARRENDADOR, a quien EL ARRENDATARIO deberá avisar de inmediato.</p>
+<p><b>Séptima. Subarrendamiento.</b> EL ARRENDATARIO no podrá subarrendar ni ceder los derechos de este contrato sin autorización por escrito de EL ARRENDADOR.</p>
+<p><b>Octava. Mascotas.</b> ${raw('r_mascotas')?'Se permite a EL ARRENDATARIO tener mascotas, quien responderá por los daños que causen.':'No se permite tener mascotas en EL INMUEBLE.'}</p>
+<p><b>Novena. Rescisión.</b> Son causas de rescisión la falta de pago de dos o más mensualidades de renta, dar a EL INMUEBLE un uso distinto al convenido, subarrendarlo sin autorización y el incumplimiento de cualquier otra obligación de este contrato.</p>
+<p><b>Décima. Entrega.</b> Al terminar el contrato, EL ARRENDATARIO entregará EL INMUEBLE desocupado, con las llaves y con los recibos de servicios pagados al corriente.</p>
+${fiador?`<p><b>Décima primera. Fianza.</b> El fiador se obliga solidariamente con EL ARRENDATARIO al cumplimiento de todas las obligaciones de este contrato, hasta la total entrega de EL INMUEBLE.</p>`:''}
+<p><b>${fiador?'Décima segunda':'Décima primera'}. Jurisdicción.</b> Para la interpretación y cumplimiento de este contrato, las partes se someten a las leyes y tribunales del lugar donde se ubica EL INMUEBLE.</p>
+<p>Leído que fue el presente contrato y enteradas las partes de su contenido y alcance, lo firman por duplicado en ${v('g_lugar','CIUDAD Y ESTADO')}, el ${fx(fecha(raw('g_fecha')),'FECHA DE FIRMA')}.</p>
+<div class="firmas"><div>EL ARRENDADOR<br>${ador}</div><div>EL ARRENDATARIO<br>${tario}</div>${fiador?`<div>FIADOR Y OBLIGADO SOLIDARIO<br>${v('r_fiador','NOMBRE DEL FIADOR')}</div>`:''}</div>`;
+},
+auto(){
+  const vend=v('a_vend','NOMBRE DEL VENDEDOR'),comp=v('a_comp','NOMBRE DEL COMPRADOR');
+  const fe=raw('a_fecha'),ho=raw('a_hora');
+  return `<h3>Contrato de compraventa de vehículo usado</h3>
+<p>Contrato de compraventa que celebran, por una parte, <b>${vend}</b>, a quien en lo sucesivo se le denominará “EL VENDEDOR”, y por la otra, <b>${comp}</b>, a quien en lo sucesivo se le denominará “EL COMPRADOR”, al tenor de las siguientes declaraciones y cláusulas:</p>
+<h4>Declaraciones</h4>
+<p>I. Declara EL VENDEDOR ser mayor de edad, identificarse con ${v('a_vend_id','IDENTIFICACIÓN DEL VENDEDOR')}, tener su domicilio en ${v('a_vend_dom','DOMICILIO DEL VENDEDOR')} y ser el legítimo propietario del vehículo que se describe en la cláusula primera, lo que acredita con la factura número ${v('a_fact','NÚMERO DE FACTURA')}.</p>
+<p>II. Declara EL COMPRADOR ser mayor de edad, identificarse con ${v('a_comp_id','IDENTIFICACIÓN DEL COMPRADOR')} y tener su domicilio en ${v('a_comp_dom','DOMICILIO DEL COMPRADOR')}.</p>
+<h4>Cláusulas</h4>
+<p><b>Primera. Objeto.</b> EL VENDEDOR vende a EL COMPRADOR, quien adquiere, el vehículo marca ${v('a_marca','MARCA')}, línea ${v('a_modelo','MODELO')}, año modelo ${v('a_anio','AÑO')}, color ${v('a_color','COLOR')}, número de serie (NIV) ${fx(raw('a_serie').toUpperCase(),'NÚMERO DE SERIE')}, número de motor ${v('a_motor','NÚMERO DE MOTOR')}, placas ${v('a_placas','PLACAS')}, con ${fx(raw('a_km')?(+raw('a_km')).toLocaleString('es-MX'):'','KILOMETRAJE')} kilómetros recorridos.</p>
+<p><b>Segunda. Precio.</b> El precio de la compraventa es de ${fx(pesos(raw('a_precio')),'PRECIO')}, que EL COMPRADOR paga en este acto mediante ${esc(raw('a_forma'))}, sirviendo este contrato como el recibo más amplio que en derecho proceda.</p>
+<p><b>Tercera. Entrega.</b> EL VENDEDOR entrega el vehículo a EL COMPRADOR el ${fx(fecha(fe),'FECHA DE ENTREGA')} a las ${fx(ho,'HORA')} horas, junto con la factura endosada a favor de EL COMPRADOR, la tarjeta de circulación, los comprobantes de pago de tenencias o refrendos y las llaves.</p>
+<p><b>Cuarta. Libre de gravámenes.</b> EL VENDEDOR garantiza que el vehículo está libre de todo gravamen, reporte de robo, embargo o adeudo, y responde por cualquier multa, tenencia o adeudo generado antes de la fecha y hora de entrega. A partir de ese momento, EL COMPRADOR asume la responsabilidad civil, penal y administrativa por el uso del vehículo.</p>
+<p><b>Quinta. Estado del vehículo.</b> EL COMPRADOR declara haber revisado el vehículo y recibirlo en el estado mecánico y físico en que se encuentra, a su entera satisfacción. EL VENDEDOR responde por los vicios ocultos en términos de la ley.</p>
+<p><b>Sexta. Cambio de propietario.</b> EL COMPRADOR se obliga a realizar el cambio de propietario ante la autoridad de tránsito correspondiente en el plazo que marque la ley local. EL VENDEDOR se obliga a dar aviso de la venta y a firmar los documentos necesarios para ese trámite.</p>
+<p><b>Séptima. Jurisdicción.</b> Para la interpretación y cumplimiento de este contrato, las partes se someten a las leyes y tribunales del lugar de su firma.</p>
+<p>Leído que fue el presente contrato y enteradas las partes de su contenido y alcance, lo firman por duplicado en ${v('g_lugar','CIUDAD Y ESTADO')}, el ${fx(fecha(raw('g_fecha')),'FECHA DE FIRMA')}.</p>
+<div class="firmas"><div>EL VENDEDOR<br>${vend}</div><div>EL COMPRADOR<br>${comp}</div></div>`;
+},
+poder(){
+  const ot=v('p_otorg','NOMBRE DEL OTORGANTE'),ap=v('p_apod','NOMBRE DEL APODERADO');
+  const tr=raw('p_tramite')||F.elements.p_tramite.placeholder;
+  const ve=raw('p_vence');
+  return `<p style="text-align:right">${v('g_lugar','CIUDAD Y ESTADO')}, a ${fx(fecha(raw('g_fecha')),'FECHA')}.</p>
+<p><b>${v('p_ante','DEPENDENCIA O INSTITUCIÓN')}</b><br>P r e s e n t e</p>
+<h3>Carta poder</h3>
+<p>Por medio de la presente, yo, <b>${ot}</b>, con domicilio en ${v('p_otorg_dom','DOMICILIO DEL OTORGANTE')}, otorgo poder amplio y suficiente a <b>${ap}</b> para que, en mi nombre y representación, realice ante ustedes el siguiente trámite: ${esc(tr)}.</p>
+<p>Para ello, le faculto para presentar y recibir documentos, firmar los escritos y formatos necesarios y realizar todas las gestiones que se requieran para concluir dicho trámite.</p>
+<p>${ve?'Este poder estará vigente hasta el '+fecha(ve)+'.':'Este poder se otorga únicamente para el trámite descrito.'} Se otorga en términos del artículo 2556 del Código Civil Federal y sus correlativos de los códigos civiles de los estados.</p>
+<div class="firmas"><div>OTORGA<br>${ot}</div><div>ACEPTA<br>${ap}</div><div>TESTIGO<br>${v('p_t1','NOMBRE DEL TESTIGO 1')}</div><div>TESTIGO<br>${v('p_t2','NOMBRE DEL TESTIGO 2')}</div></div>
+<p style="margin-top:28px;font-size:13px">Se anexan copias de las identificaciones oficiales del otorgante, del apoderado y de los testigos.</p>`;
+}
+};
+
+function render(){
+  falt=[];
+  const html=tpl[T]();
+  $('doc').innerHTML=html;
+  const n=[...new Set(falt)].length;
+  $('falt').textContent=n?`Te faltan ${n} dato${n>1?'s':''} (en rojo en la vista previa).`:'Listo: tu documento está completo.';
+  document.querySelectorAll('[data-if]').forEach(e=>e.hidden=!F.elements[e.dataset.if].checked);
+  save();
+}
+function save(){try{const o={T};[...F.elements].forEach(e=>{if(e.name)o[e.name]=e.type==='checkbox'?e.checked:e.value});localStorage.setItem(KEY,JSON.stringify(o))}catch(e){}}
+function load(){try{const o=JSON.parse(localStorage.getItem(KEY)||'{}');[...F.elements].forEach(e=>{if(e.name&&e.name in o){if(e.type==='checkbox')e.checked=o[e.name];else e.value=o[e.name]}});if(o.T)T=o.T}catch(e){}}
+function setT(t){
+  T=t;
+  document.querySelectorAll('.tabs button').forEach(b=>b.setAttribute('aria-selected',b.dataset.t===t));
+  document.querySelectorAll('[data-for]').forEach(d=>d.hidden=d.dataset.for!==t);
+  render();
+}
+document.querySelectorAll('.tabs button').forEach(b=>b.onclick=()=>setT(b.dataset.t));
+F.addEventListener('input',render);F.addEventListener('change',render);
+$('pdf').onclick=()=>{
+  if(falt.length&&!confirm('Faltan datos: quedarán espacios en blanco para llenar a mano. ¿Descargar así?'))return;
+  const p=$('printDoc');p.innerHTML=$('doc').innerHTML;
+  p.querySelectorAll('.f').forEach(s=>s.textContent='\u00a0'.repeat(28));
+  const old=document.title;document.title={renta:'Contrato de arrendamiento',auto:'Contrato de compraventa de vehiculo',poder:'Carta poder'}[T];
+  window.print();document.title=old;
+};
+$('clr').onclick=()=>{if(confirm('¿Borrar todos los datos?')){localStorage.removeItem(KEY);F.reset();render()}};
+const h=location.hash.slice(1);
+if(!F.elements.g_fecha.value){const d=new Date();F.elements.g_fecha.value=d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')}
+load();
+if(tpl[h])T=h;
+setT(T);
+}
+</script>
+</body>
+</html>

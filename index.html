@@ -147,7 +147,7 @@ footer p{max-width:1240px;margin:0 auto}
 <div class="facts" id="facts"></div>
 <ul class="bars" id="bars"></ul>
 <div class="act"><button type="button" id="cp">Copiar desglose</button><button type="button" class="alt" id="rs">Restablecer</button><span id="msg" class="hint" role="status"></span></div>
-<div id="lead" hidden>
+<div id="lead">
 <h3 id="lh">¿Tienes dudas sobre tu pago?</h3>
 <p id="lp">Te ponemos en contacto con un abogado laboral que revise tu caso y tu cálculo.</p>
 <button type="button" id="lb" aria-expanded="false" aria-controls="lf">Quiero que revisen mi caso</button>
@@ -157,7 +157,7 @@ footer p{max-width:1240px;margin:0 auto}
 <label>Tu WhatsApp<input id="lTel" type="tel" inputmode="tel" autocomplete="tel" maxlength="20" placeholder="10 dígitos"></label>
 <label>Ciudad<input id="lCd" type="text" autocomplete="address-level2" maxlength="40"></label>
 </div>
-<label class="chk"><input type="checkbox" id="lOk"><span>Acepto que mis datos y mi cálculo se compartan con un abogado laboral para que me contacte.<br><small>Solo se usan para eso. Puedes pedir que se borren cuando quieras.</small></span></label>
+<label class="chk"><input type="checkbox" id="lOk"><span>Acepto que mis datos y mi cálculo se compartan con un abogado laboral para que me contacte, según el <a href="/privacidad/" style="color:inherit">aviso de privacidad</a>.<br><small>Solo se usan para eso. Puedes pedir que se borren cuando quieras.</small></span></label>
 <button type="submit">Continuar</button>
 <div id="lout" role="status"></div>
 </form>
@@ -189,7 +189,7 @@ footer p{max-width:1240px;margin:0 auto}
 
 <footer class="site"><div class="w">
 <div><a class="brand" href="/"><img src="/favicon.svg" alt=""><span>Derecho Fácil <b>MX</b></span></a><p>Herramientas legales sencillas para resolver lo cotidiano sin pagar de más.</p></div>
-<div><h3>Herramientas</h3><ul><li><a href="/">Calculadora de finiquito y liquidación</a></li><li><a href="/contratos/">Contrato de renta</a></li><li><a href="/contratos/">Compraventa de auto</a></li><li><a href="/contratos/">Carta poder</a></li></ul></div>
+<div><h3>Herramientas</h3><ul><li><a href="/">Calculadora de finiquito y liquidación</a></li><li><a href="/contratos/">Contrato de renta</a></li><li><a href="/contratos/">Compraventa de auto</a></li><li><a href="/contratos/">Carta poder</a></li><li><a href="/contratos/">Cartas de renuncia y no adeudo</a></li><li><a href="/privacidad/">Aviso de privacidad</a></li></ul></div>
 <div><h3>Fuentes</h3><p>Ley Federal del Trabajo, arts. 48, 50, 76, 80, 87, 89 y 162. Cifras revisadas en diciembre de 2026.</p></div>
 <p class="legal">Derecho Fácil MX ofrece estimaciones y formatos orientativos; no sustituye la asesoría de un abogado. © 2026</p>
 </div></footer>
@@ -254,16 +254,15 @@ function calc(){
   $('bars').innerHTML=all.map(i=>`<li><div class="t"><span>${i.n}</span><span>${mx(i.v)}</span></div><div class="bar"><i class="${i.lq?'lq':''}" style="width:${i.v/max*100}%"></i></div><div class="f">${i.f}</div></li>`).join('');
   last=`${mot==='des'?'Liquidación estimada':'Finiquito estimado'}: ${mx(total)}\n`+all.map(i=>`- ${i.n}: ${mx(i.v)} (${i.f})`).join('\n')+`\nEstimación orientativa, no sustituye asesoría legal.`;
 }
-const WA=''; // número de WhatsApp que recibe los casos, con 52 al inicio, por ejemplo '5215512345678'
+const MAIL='gustavoramosestudillo@gmail.com'; // correo que recibe los casos
 $('lb').addEventListener('click',()=>{const f=$('lf'),o=f.hidden;f.hidden=!o;$('lb').setAttribute('aria-expanded',o);if(o)$('lNom').focus()});
 $('lf').addEventListener('submit',e=>{e.preventDefault();
   const nom=$('lNom').value.trim(),tel=$('lTel').value.replace(/\D/g,''),cd=$('lCd').value.trim(),out=$('lout');
   const err=!nom?'Escribe tu nombre.':tel.length<10?'Escribe tu WhatsApp a 10 dígitos.':!cd?'Escribe tu ciudad.':!$('lOk').checked?'Marca la casilla para aceptar.':!last?'Primero completa tu cálculo arriba.':'';
   if(err){out.innerHTML=`<p class="err" style="color:#ffd6e0">${err}</p>`;return}
-  if(!WA){out.innerHTML='<p>Estamos preparando este servicio. Mientras tanto, la <a href="https://www.gob.mx/profedet" style="color:inherit">Profedet</a> te asesora gratis.</p>';return}
   const txt=`Hola, quiero que un abogado revise mi caso.\nNombre: ${nom}\nWhatsApp: ${tel}\nCiudad: ${cd}\nMotivo: ${$('mot').selectedOptions[0].text}\nIngreso: ${$('ini').value} · Salida: ${$('fin').value}\n\n${last}`;
-  const a=document.createElement('a');a.href=`https://wa.me/${WA}?text=${encodeURIComponent(txt)}`;a.target='_blank';a.rel='noopener';a.textContent='Enviar mi caso por WhatsApp';
-  out.replaceChildren(a);const p=document.createElement('p');p.textContent='Se abrirá WhatsApp con tu caso ya escrito. Solo presiona enviar.';out.append(p)});
+  const a=document.createElement('a');a.href=`mailto:${MAIL}?subject=${encodeURIComponent('Caso laboral: '+nom)}&body=${encodeURIComponent(txt)}`;a.textContent='Enviar mi caso por correo';a.style.color='inherit';a.style.fontWeight='800';
+  out.replaceChildren(a);const p=document.createElement('p');p.textContent=`Se abrirá tu correo con tu caso ya escrito; solo presiona enviar. Si no se abre, escribe a ${MAIL}. Te contactamos por WhatsApp.`;out.append(p)});
 $('f').addEventListener('input',calc);$('f').addEventListener('change',calc);
 $('f').addEventListener('submit',e=>e.preventDefault());
 $('cp').addEventListener('click',async()=>{try{await navigator.clipboard.writeText(last);$('msg').textContent='Copiado'}catch{$('msg').textContent='No se pudo copiar'}setTimeout(()=>$('msg').textContent='',2500)});

@@ -3,9 +3,9 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Contrato de renta, compraventa de auto y carta poder en PDF | Derecho Fácil MX</title>
-<meta name="claude:search" content="Generador de contratos para México: contrato de arrendamiento de casa, compraventa de auto usado y carta poder simple. La persona llena un formulario, ve el documento en vivo con las cantidades en letra y lo descarga en PDF para firmar. Diseño de bloques verde esmeralda, rosa y negro con una hoja blanca de vista previa.">
-<meta name="description" content="Llena un formulario y descarga en PDF tu contrato de arrendamiento, tu contrato de compraventa de vehículo usado o tu carta poder simple, con formato para México.">
+<title>Contratos y cartas en PDF: renta, auto, carta poder, renuncia y no adeudo | Derecho Fácil MX</title>
+<meta name="claude:search" content="Generador de contratos para México: contrato de arrendamiento de casa, compraventa de auto usado, carta poder simple, carta de renuncia y carta de no adeudo. La persona llena un formulario, ve el documento en vivo con las cantidades en letra y lo descarga en PDF para firmar. Diseño de bloques verde esmeralda, rosa y negro con una hoja blanca de vista previa.">
+<meta name="description" content="Llena un formulario y descarga en PDF tu contrato de arrendamiento, tu contrato de compraventa de vehículo usado, tu carta poder, tu carta de renuncia o tu carta de no adeudo, con formato para México.">
 <meta name="theme-color" content="#00915c">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <link rel="canonical" href="https://derechofacilmx.com/contratos/">
@@ -24,10 +24,11 @@ header{background:var(--em);color:#04140d;padding:28px 16px 24px}
 .w{max-width:1240px;margin:0 auto}
 h1{font-weight:800;font-size:clamp(32px,6vw,52px);line-height:1.05;margin:0 0 10px}
 header p{margin:0;max-width:62ch;font-size:17px}
-.tabs{max-width:1240px;margin:20px auto 0;padding:0 16px;display:grid;gap:0;grid-template-columns:repeat(3,minmax(0,1fr))}
+.tabs{max-width:1240px;margin:20px auto 0;padding:0 16px;display:grid;gap:0;grid-template-columns:repeat(auto-fit,minmax(150px,1fr))}
 .tabs button{border-radius:0;background:var(--bg);color:var(--ink);font-weight:800;padding:12px 8px;min-height:56px;line-height:1.2}
 .tabs button+button{border-left:0}
 .tabs button:first-child{border-radius:6px 0 0 6px}.tabs button:last-child{border-radius:0 6px 6px 0}
+@media(max-width:899px){.tabs{gap:6px}.tabs button,.tabs button:first-child,.tabs button:last-child{border-radius:6px}.tabs button+button{border-left:2px solid var(--line)}}
 .tabs button[aria-selected=true]{background:var(--ink);color:var(--bg)}
 .tabs small{display:block;font-weight:400;font-size:12px;color:inherit;opacity:.8}
 main{max-width:1240px;margin:0 auto;padding:20px 16px 40px;display:grid;gap:20px;grid-template-columns:minmax(0,1fr)}
@@ -101,6 +102,8 @@ footer p{max-width:1240px;margin:0 auto}
 <button role="tab" data-t="renta" aria-selected="true">Contrato de renta<small>Casa o departamento</small><small class="price">$29</small></button>
 <button role="tab" data-t="auto" aria-selected="false">Compraventa de auto<small>Vehículo usado</small><small class="price">$29</small></button>
 <button role="tab" data-t="poder" aria-selected="false">Carta poder<small>Trámites y cobros</small><small class="price">$9</small></button>
+<button role="tab" data-t="renuncia" aria-selected="false">Carta de renuncia<small>Renuncia voluntaria</small><small class="price">$9</small></button>
+<button role="tab" data-t="noadeudo" aria-selected="false">Carta de no adeudo<small>Renta, préstamo o servicio</small><small class="price">$9</small></button>
 </div>
 
 <main>
@@ -207,6 +210,46 @@ footer p{max-width:1240px;margin:0 auto}
 </fieldset>
 </div>
 
+<!-- RENUNCIA -->
+<div data-for="renuncia" hidden>
+<fieldset><legend>Tus datos</legend>
+<label>Nombre completo<input name="n_trab"></label>
+<div class="row">
+<label>Puesto<input name="n_puesto"></label>
+<label>Fecha en que entraste<input name="n_ingreso" type="date"></label>
+</div>
+<label>Número de empleado <small>Opcional</small><input name="n_num"></label>
+</fieldset>
+<fieldset><legend>La empresa</legend>
+<label>Nombre de la empresa o del patrón <small>Como aparece en tu recibo de nómina</small><input name="n_emp"></label>
+<label>Dirigida a <small>Opcional: nombre y cargo, por ejemplo "Lic. Ana Pérez, Recursos Humanos"</small><input name="n_dest"></label>
+</fieldset>
+<fieldset><legend>Tu salida</legend>
+<label>Último día de trabajo<input name="n_ultimo" type="date"></label>
+<label class="chk"><input type="checkbox" name="n_finiq" checked> Pedir el pago de mi finiquito en la carta</label>
+</fieldset>
+</div>
+
+<!-- NO ADEUDO -->
+<div data-for="noadeudo" hidden>
+<fieldset><legend>Quién firma (a quien se le pagó)</legend>
+<label>Nombre completo<input name="d_acr"></label>
+<label>Identificación <small>Tipo y número, por ejemplo INE 1234567890</small><input name="d_acr_id"></label>
+</fieldset>
+<fieldset><legend>Quién pagó</legend>
+<label>Nombre completo<input name="d_deu"></label>
+</fieldset>
+<fieldset><legend>De qué está al corriente</legend>
+<label>Concepto<select name="d_tipo"><option value="renta">Renta de un inmueble</option><option value="prestamo">Un préstamo</option><option value="servicio">Un servicio o compra</option></select></label>
+<label id="d_det_l">Detalle <small>Dirección del inmueble, fecha del préstamo o descripción del servicio</small><textarea name="d_det"></textarea></label>
+<div class="row">
+<label>Pagado hasta el<input name="d_hasta" type="date"></label>
+<label>Monto total pagado ($) <small>Opcional</small><input name="d_monto" type="number" inputmode="decimal" min="0" step="0.01"></label>
+</div>
+<label class="chk"><input type="checkbox" name="d_dep"> Se devolvió el depósito en garantía (solo renta)</label>
+</fieldset>
+</div>
+
 <fieldset><legend>Firma</legend>
 <div class="row">
 <label>Ciudad y estado<input name="g_lugar" placeholder="Puebla, Puebla"></label>
@@ -269,7 +312,9 @@ const KEY='contratos.v1';
 const PAGO={
   renta:{precio:29,link:'https://mpago.la/1GzPLjs'},
   auto:{precio:29,link:'https://mpago.la/12k59Gp'},
-  poder:{precio:9,link:'https://mpago.la/2vsUJ2c'}
+  poder:{precio:9,link:'https://mpago.la/2vsUJ2c'},
+  renuncia:{precio:9,link:'https://mpago.la/2vsUJ2c'},
+  noadeudo:{precio:9,link:'https://mpago.la/2vsUJ2c'}
 };
 // Transferencia SPEI. Vacía la CLABE para ocultar esta opción.
 const SPEI={clabe:'722969020458336408',banco:'Mercado Pago W',titular:'Gustavo Daniel Ramos Estudillo',comprobante:'gustavoramosestudillo@gmail.com'};
@@ -354,6 +399,33 @@ poder(){
 <p>${ve?'Este poder estará vigente hasta el '+fecha(ve)+'.':'Este poder se otorga únicamente para el trámite descrito.'} Se otorga en términos del artículo 2556 del Código Civil Federal y sus correlativos de los códigos civiles de los estados.</p>
 <div class="firmas"><div>OTORGA<br>${ot}</div><div>ACEPTA<br>${ap}</div><div>TESTIGO<br>${v('p_t1','NOMBRE DEL TESTIGO 1')}</div><div>TESTIGO<br>${v('p_t2','NOMBRE DEL TESTIGO 2')}</div></div>
 <p style="margin-top:28px;font-size:13px">Se anexan copias de las identificaciones oficiales del otorgante, del apoderado y de los testigos.</p>`;
+},
+renuncia(){
+  const tr=v('n_trab','TU NOMBRE COMPLETO'),emp=v('n_emp','NOMBRE DE LA EMPRESA');
+  const dest=raw('n_dest'),num=raw('n_num');
+  return `<p style="text-align:right">${v('g_lugar','CIUDAD Y ESTADO')}, a ${fx(fecha(raw('g_fecha')),'FECHA')}.</p>
+<p><b>${emp}</b><br>${dest?esc(dest)+'<br>':''}P r e s e n t e</p>
+<h3>Carta de renuncia</h3>
+<p>Por medio de la presente, yo, <b>${tr}</b>${num?', con número de empleado '+esc(num):''}, quien me desempeño en el puesto de ${v('n_puesto','PUESTO')} desde el ${fx(fecha(raw('n_ingreso')),'FECHA DE INGRESO')}, presento mi renuncia voluntaria a dicho puesto, con efectos a partir del ${fx(fecha(raw('n_ultimo')),'ÚLTIMO DÍA DE TRABAJO')}, que será mi último día de labores.</p>
+${raw('n_finiq')?`<p>Con fundamento en los artículos 53, fracción I, 76, 80, 87 y 162 de la Ley Federal del Trabajo, solicito que se me cubran las prestaciones que me corresponden, como la parte proporcional del aguinaldo, las vacaciones y la prima vacacional pendientes, la prima de antigüedad en su caso y los salarios devengados, así como la entrega de los documentos relativos a la terminación de mi relación de trabajo.</p>`:''}
+<p>Agradezco la oportunidad de haber formado parte de su equipo y quedo a sus órdenes para realizar una entrega ordenada de mis pendientes.</p>
+<p style="text-align:center;margin-top:24px">A t e n t a m e n t e</p>
+<div class="firmas" style="grid-template-columns:1fr;max-width:300px;margin:56px auto 0"><div>${tr}</div></div>
+<p style="margin-top:40px;font-size:13px">Recibí original: ____________________ &nbsp; Fecha: ___________</p>`;
+},
+noadeudo(){
+  const acr=v('d_acr','NOMBRE DE QUIEN FIRMA'),deu=v('d_deu','NOMBRE DE QUIEN PAGÓ');
+  const t=raw('d_tipo'),det=v('d_det','DETALLE');
+  const que={renta:`la renta del inmueble ubicado en ${det}`,prestamo:`el préstamo que le otorgué (${det})`,servicio:`el siguiente servicio o compra: ${det}`}[t];
+  const m=pesos(raw('d_monto'));
+  return `<p style="text-align:right">${v('g_lugar','CIUDAD Y ESTADO')}, a ${fx(fecha(raw('g_fecha')),'FECHA')}.</p>
+<p>A quien corresponda:</p>
+<h3>Carta de no adeudo</h3>
+<p>Yo, <b>${acr}</b>, quien me identifico con ${v('d_acr_id','IDENTIFICACIÓN')}, hago constar que <b>${deu}</b> no tiene ningún adeudo pendiente conmigo por concepto de ${que}, ya que pagó en su totalidad las cantidades correspondientes hasta el ${fx(fecha(raw('d_hasta')),'FECHA')}${m?', por un total de '+m:''}.</p>
+${t==='renta'&&raw('d_dep')?'<p>Asimismo, hago constar que le devolví el depósito en garantía que me entregó al inicio del arrendamiento.</p>':''}
+<p>Por lo anterior, no me reservo acción ni reclamación alguna en su contra respecto de ese concepto. Extiendo la presente a petición del interesado, para los fines que a su derecho convengan.</p>
+<p style="text-align:center;margin-top:24px">A t e n t a m e n t e</p>
+<div class="firmas" style="grid-template-columns:1fr;max-width:300px;margin:56px auto 0"><div>${acr}</div></div>`;
 }
 };
 
@@ -385,7 +457,7 @@ function botones(){
   if(!cobra)$('spei').hidden=true;
   else if(!$('spei').hidden)llenaSpei();
 }
-const NOM={renta:'Contrato de renta',auto:'Compraventa de auto',poder:'Carta poder'};
+const NOM={renta:'Contrato de renta',auto:'Compraventa de auto',poder:'Carta poder',renuncia:'Carta de renuncia',noadeudo:'Carta de no adeudo'};
 function llenaSpei(){
   const c=PAGO[T];
   $('spm').textContent='$'+c.precio+'.00';
@@ -403,7 +475,7 @@ $('pdf').onclick=()=>{
   const c=PAGO[T];if(c&&c.link&&!pagado[T]){$('falt').textContent='Primero paga con el botón verde; al terminar regresa aquí y descarga tu PDF.';return}
   const p=$('printDoc');p.innerHTML=$('doc').innerHTML;
   p.querySelectorAll('.f').forEach(s=>s.textContent='\u00a0'.repeat(28));
-  const old=document.title;document.title={renta:'Contrato de arrendamiento',auto:'Contrato de compraventa de vehiculo',poder:'Carta poder'}[T];
+  const old=document.title;document.title={renta:'Contrato de arrendamiento',auto:'Contrato de compraventa de vehiculo',poder:'Carta poder',renuncia:'Carta de renuncia',noadeudo:'Carta de no adeudo'}[T];
   window.print();document.title=old;
 };
 let armed=0;$('clr').onclick=()=>{if(!armed){armed=1;$('clr').textContent='¿Seguro? Toca otra vez';setTimeout(()=>{armed=0;$('clr').textContent='Borrar datos'},4000);return}armed=0;$('clr').textContent='Borrar datos';try{localStorage.removeItem(KEY)}catch(e){}F.reset();render()};

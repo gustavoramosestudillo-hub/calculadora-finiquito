@@ -3,9 +3,17 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Generador de contratos gratis: renta, compraventa de auto y carta poder</title>
+<title>Contrato de renta, compraventa de auto y carta poder en PDF | Derecho Fácil MX</title>
 <meta name="claude:search" content="Generador de contratos para México: contrato de arrendamiento de casa, compraventa de auto usado y carta poder simple. La persona llena un formulario, ve el documento en vivo con las cantidades en letra y lo descarga en PDF para firmar. Diseño de bloques verde esmeralda, rosa y negro con una hoja blanca de vista previa.">
 <meta name="description" content="Llena un formulario y descarga en PDF tu contrato de arrendamiento, tu contrato de compraventa de vehículo usado o tu carta poder simple, con formato para México.">
+<meta name="theme-color" content="#00915c">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="canonical" href="https://derechofacilmx.com/contratos/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Derecho Fácil MX">
+<meta property="og:title" content="Contratos de renta, auto y carta poder | Derecho Fácil MX">
+<meta property="og:description" content="Llena un formulario y descarga en PDF tu contrato de renta, compraventa de auto o carta poder.">
+<meta property="og:url" content="https://derechofacilmx.com/contratos/">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400;600;800&family=Source+Serif+4:wght@400;700&display=swap" rel="stylesheet">
 <style>
@@ -69,22 +77,29 @@ footer p{max-width:1240px;margin:0 auto}
   .doc .firmas{break-inside:avoid;grid-template-columns:1fr 1fr}
 }
 </style>
+<link rel="stylesheet" href="/estilo.css">
 </head>
 <body>
-<header><div class="w">
+<div class="top"><div class="w">
+<a class="brand" href="/"><img src="/favicon.svg" alt=""><span>Derecho Fácil <b>MX</b></span></a>
+<nav aria-label="Herramientas"><a href="/">Finiquito</a><a href="/contratos/" aria-current="page">Contratos</a></nav>
+</div></div>
+<header class="hero"><div class="w">
+<span class="eyebrow">Formatos para México, listos para imprimir</span>
 <h1>Tu contrato listo en 5 minutos</h1>
 <p>Elige el documento, llena tus datos y descárgalo en PDF para imprimir y firmar. Formatos pensados para México.</p>
+<ul class="chips"><li>Vista previa gratis</li><li>PDF desde $9</li><li>Tus datos no salen de tu navegador</li></ul>
 </div></header>
 
 <div class="tabs" role="tablist" aria-label="Tipo de documento">
-<button role="tab" data-t="renta" aria-selected="true">Contrato de renta<small>Casa o departamento</small></button>
-<button role="tab" data-t="auto" aria-selected="false">Compraventa de auto<small>Vehículo usado</small></button>
-<button role="tab" data-t="poder" aria-selected="false">Carta poder<small>Trámites y cobros</small></button>
+<button role="tab" data-t="renta" aria-selected="true">Contrato de renta<small>Casa o departamento</small><small class="price">$29</small></button>
+<button role="tab" data-t="auto" aria-selected="false">Compraventa de auto<small>Vehículo usado</small><small class="price">$29</small></button>
+<button role="tab" data-t="poder" aria-selected="false">Carta poder<small>Trámites y cobros</small><small class="price">$9</small></button>
 </div>
 
 <main>
 <div class="box">
-<h2 id="ft">Tus datos</h2>
+<h2 id="ft" data-n="1">Tus datos</h2>
 <form id="f" novalidate autocomplete="off">
 
 <!-- RENTA -->
@@ -196,7 +211,7 @@ footer p{max-width:1240px;margin:0 auto}
 </div>
 
 <div class="box" id="prev">
-<h2>Vista previa</h2>
+<h2 data-n="2">Vista previa y descarga</h2>
 <div class="act">
 <p id="falt"></p>
 <a class="go btn" id="pay" target="_blank" rel="noopener" hidden></a>
@@ -217,7 +232,12 @@ footer p{max-width:1240px;margin:0 auto}
 <div><h2>Otras herramientas</h2><p><a href="../">Calculadora de finiquito y liquidación</a>: calcula cuánto te deben pagar al salir de tu trabajo.</p></div>
 </section>
 
-<footer><p>Modelos basados en el Código Civil Federal (arrendamiento, arts. 2398 y siguientes; compraventa, arts. 2248 y siguientes; mandato, arts. 2546 y 2556). Cada estado tiene su propio Código Civil con reglas parecidas. No sustituye la asesoría de un abogado.</p></footer>
+<footer class="site"><div class="w">
+<div><a class="brand" href="/"><img src="/favicon.svg" alt=""><span>Derecho Fácil <b>MX</b></span></a><p>Herramientas legales sencillas para resolver lo cotidiano sin pagar de más.</p></div>
+<div><h3>Herramientas</h3><ul><li><a href="/">Calculadora de finiquito y liquidación</a></li><li><a href="/contratos/">Contrato de renta</a></li><li><a href="/contratos/">Compraventa de auto</a></li><li><a href="/contratos/">Carta poder</a></li></ul></div>
+<div><h3>Fuentes</h3><p>Código Civil Federal: arrendamiento (arts. 2398 y ss.), compraventa (arts. 2248 y ss.) y mandato (arts. 2546 y 2556). Cada estado tiene su propio Código Civil con reglas parecidas.</p></div>
+<p class="legal">Derecho Fácil MX ofrece estimaciones y formatos orientativos; no sustituye la asesoría de un abogado. © 2026</p>
+</div></footer>
 
 <div id="printDoc" class="doc"></div>
 

@@ -51,6 +51,12 @@ button{font:inherit;font-weight:600;min-height:44px;padding:8px 16px;border:2px 
 button.go{background:var(--em);color:#04140d;border-color:var(--line);font-weight:800}
 a.btn{display:inline-flex;align-items:center;font-weight:800;min-height:44px;padding:8px 16px;border:2px solid var(--line);border-radius:4px;background:var(--em);color:#04140d;text-decoration:none}
 button.alt{background:transparent;color:var(--ink)}
+#spei{padding:14px 16px;border-bottom:2px solid var(--line);background:var(--soft)}
+#spei p{margin:0 0 8px}
+#spei dl{display:grid;grid-template-columns:auto minmax(0,1fr);gap:6px 14px;margin:0 0 10px;align-items:center}
+#spei dt{font-weight:600;font-size:14px}#spei dd{margin:0;overflow-wrap:anywhere}
+#spc{font-variant-numeric:tabular-nums;font-weight:800;letter-spacing:.03em}
+button.sm{min-height:36px;padding:4px 10px;font-size:14px;margin-left:6px}
 .act{display:flex;gap:10px;flex-wrap:wrap;padding:12px 16px;border-bottom:2px solid var(--line);background:var(--pk);color:var(--pkInk);align-items:center}
 .act p{margin:0;flex:1 1 220px;font-size:14px}
 .paper{background:#fff;color:#111;padding:28px 24px;max-height:75vh;overflow:auto;font:15px/1.6 "Source Serif 4",Georgia,serif}
@@ -215,8 +221,20 @@ footer p{max-width:1240px;margin:0 auto}
 <div class="act">
 <p id="falt"></p>
 <a class="go btn" id="pay" target="_blank" rel="noopener" hidden></a>
+<button class="alt" id="spb" type="button" hidden>Pagar por transferencia</button>
 <button class="go" id="pdf" type="button">Descargar PDF</button>
 <button class="alt" id="clr" type="button">Borrar datos</button>
+</div>
+<div id="spei" hidden>
+<p><b>Transferencia SPEI por <span id="spm"></span></b></p>
+<dl>
+<dt>CLABE</dt><dd><span id="spc"></span> <button class="alt sm" id="spcp" type="button">Copiar</button></dd>
+<dt>Banco</dt><dd id="spbk"></dd>
+<dt>Titular</dt><dd id="spt"></dd>
+<dt>Concepto</dt><dd id="spq"></dd>
+</dl>
+<p id="spx"></p>
+<button class="go" id="spok" type="button">Ya transferí: descargar PDF</button>
 </div>
 <div class="paper"><div class="doc" id="doc"></div></div>
 <div class="note">
@@ -253,6 +271,8 @@ const PAGO={
   auto:{precio:29,link:'https://mpago.la/12k59Gp'},
   poder:{precio:9,link:'https://mpago.la/2vsUJ2c'}
 };
+// Transferencia SPEI. Vacía la CLABE para ocultar esta opción.
+const SPEI={clabe:'722969020458336408',banco:'Mercado Pago W',titular:'Gustavo Daniel Ramos Estudillo',comprobante:''};
 let pagado={};
 
 // ---------- números y fechas en letras ----------
@@ -361,7 +381,23 @@ function botones(){
   $('pay').hidden=!cobra;
   if(cobra){$('pay').href=c.link;$('pay').textContent='Pagar $'+c.precio+' y descargar';$('pdf').textContent='Ya pagué: descargar PDF';$('pdf').className='alt'}
   else{$('pdf').textContent='Descargar PDF';$('pdf').className='go'}
+  $('spb').hidden=!(cobra&&SPEI.clabe);
+  if(!cobra)$('spei').hidden=true;
+  else if(!$('spei').hidden)llenaSpei();
 }
+const NOM={renta:'Contrato de renta',auto:'Compraventa de auto',poder:'Carta poder'};
+function llenaSpei(){
+  const c=PAGO[T];
+  $('spm').textContent='$'+c.precio+'.00';
+  $('spc').textContent=SPEI.clabe.replace(/(\d{3})(\d{3})(\d{11})(\d)/,'$1 $2 $3 $4');
+  $('spbk').textContent=SPEI.banco;
+  $('spt').textContent=SPEI.titular||'—';
+  $('spq').textContent=NOM[T];
+  $('spx').textContent=SPEI.comprobante?'Manda tu comprobante a '+SPEI.comprobante+'.':'';
+}
+$('spb').onclick=()=>{const o=$('spei').hidden;$('spei').hidden=!o;if(o){llenaSpei();$('spei').scrollIntoView({block:'nearest'})}};
+$('spcp').onclick=async()=>{try{await navigator.clipboard.writeText(SPEI.clabe);$('spcp').textContent='Copiada'}catch(e){$('spcp').textContent='Cópiala a mano'}setTimeout(()=>$('spcp').textContent='Copiar',2500)};
+$('spok').onclick=()=>{pagado[T]='spei';$('spei').hidden=true;botones();$('pdf').click()};
 $('pay').onclick=()=>{pagado[T]='pend';setTimeout(()=>{$('pdf').hidden=false},500)};
 $('pdf').onclick=()=>{
   const c=PAGO[T];if(c&&c.link&&!pagado[T]){$('falt').textContent='Primero paga con el botón verde; al terminar regresa aquí y descarga tu PDF.';return}

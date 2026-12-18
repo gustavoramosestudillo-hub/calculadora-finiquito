@@ -83,6 +83,16 @@ footer p{max-width:1240px;margin:0 auto}
   #printDoc .f{background:none;color:#000;border-bottom:1px solid #000}
   .doc .firmas{break-inside:avoid;grid-template-columns:1fr 1fr}
 }
+#abog{max-width:1240px;margin:0 auto 40px;padding:0 16px}
+#abog .in{background:#04140d;color:#eafff4;border-radius:14px;padding:24px 20px;display:grid;gap:16px;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));align-items:start}
+#abog h2{margin:0 0 6px;font-size:clamp(24px,4vw,32px);line-height:1.1;font-weight:800}
+#abog p{margin:0 0 10px}
+#abog form{padding:0;gap:12px}
+#abog input,#abog textarea{background:#08201a;color:#eafff4;border-color:#2f5a47}
+#abog small{color:#a9c7b8}
+#abog button{background:#00a86b;color:#04140d;border-color:#00a86b;font-weight:800}
+#abog a{color:inherit}
+#aout .err{color:#ffd6e0;font-weight:600}
 </style>
 <link rel="stylesheet" href="/estilo.css">
 </head>
@@ -293,9 +303,26 @@ footer p{max-width:1240px;margin:0 auto}
 <div><h2>Otras herramientas</h2><p><a href="../">Calculadora de finiquito y liquidación</a>: calcula cuánto te deben pagar al salir de tu trabajo.</p></div>
 </section>
 
+<section id="abog"><div class="in">
+<div><h2>¿Tu caso es más complicado? Habla con un abogado</h2>
+<p>Si hay mucho dinero de por medio, ya hay un conflicto o no sabes qué documento necesitas, cuéntanos tu caso y te ponemos en contacto con un abogado.</p>
+</div>
+<form id="af" novalidate>
+<label>Tu nombre<input id="aNom" autocomplete="name" maxlength="60"></label>
+<div class="row">
+<label>Tu WhatsApp<input id="aTel" type="tel" inputmode="tel" autocomplete="tel" maxlength="20" placeholder="10 dígitos"></label>
+<label>Ciudad<input id="aCd" autocomplete="address-level2" maxlength="40"></label>
+</div>
+<label>Cuéntanos tu caso<textarea id="aCaso" maxlength="1500" placeholder="Por ejemplo: mi inquilino dejó de pagar 3 meses y no quiere salirse"></textarea></label>
+<label class="chk"><input type="checkbox" id="aOk"><span>Acepto que mis datos se compartan con un abogado para que me contacte, según el <a href="/privacidad/">aviso de privacidad</a>.</span></label>
+<button type="submit">Quiero que revisen mi caso</button>
+<div id="aout" role="status"></div>
+</form>
+</div></section>
+
 <footer class="site"><div class="w">
 <div><a class="brand" href="/"><img src="/favicon.svg" alt=""><span>Derecho Fácil <b>MX</b></span></a><p>Herramientas legales sencillas para resolver lo cotidiano sin pagar de más.</p></div>
-<div><h3>Herramientas</h3><ul><li><a href="/">Calculadora de finiquito y liquidación</a></li><li><a href="/contratos/">Contrato de renta</a></li><li><a href="/contratos/">Compraventa de auto</a></li><li><a href="/contratos/">Carta poder</a></li></ul></div>
+<div><h3>Herramientas</h3><ul><li><a href="/">Calculadora de finiquito y liquidación</a></li><li><a href="/contratos/">Contrato de renta</a></li><li><a href="/contratos/">Compraventa de auto</a></li><li><a href="/contratos/">Carta poder</a></li><li><a href="/contratos/">Cartas de renuncia y no adeudo</a></li><li><a href="/privacidad/">Aviso de privacidad</a></li></ul></div>
 <div><h3>Fuentes</h3><p>Código Civil Federal: arrendamiento (arts. 2398 y ss.), compraventa (arts. 2248 y ss.) y mandato (arts. 2546 y 2556). Cada estado tiene su propio Código Civil con reglas parecidas.</p></div>
 <p class="legal">Derecho Fácil MX ofrece estimaciones y formatos orientativos; no sustituye la asesoría de un abogado. © 2026</p>
 </div></footer>
@@ -319,6 +346,7 @@ const PAGO={
 // Transferencia SPEI. Vacía la CLABE para ocultar esta opción.
 const SPEI={clabe:'722969020458336408',banco:'Mercado Pago W',titular:'Gustavo Daniel Ramos Estudillo',comprobante:'gustavoramosestudillo@gmail.com'};
 let pagado={};
+const MAIL='gustavoramosestudillo@gmail.com'; // correo que recibe los casos de "Habla con un abogado" 
 
 // ---------- números y fechas en letras ----------
 const U=['','uno','dos','tres','cuatro','cinco','seis','siete','ocho','nueve','diez','once','doce','trece','catorce','quince','dieciséis','diecisiete','dieciocho','diecinueve','veinte','veintiuno','veintidós','veintitrés','veinticuatro','veinticinco','veintiséis','veintisiete','veintiocho','veintinueve'];
@@ -479,6 +507,13 @@ $('pdf').onclick=()=>{
   window.print();document.title=old;
 };
 let armed=0;$('clr').onclick=()=>{if(!armed){armed=1;$('clr').textContent='¿Seguro? Toca otra vez';setTimeout(()=>{armed=0;$('clr').textContent='Borrar datos'},4000);return}armed=0;$('clr').textContent='Borrar datos';try{localStorage.removeItem(KEY)}catch(e){}F.reset();render()};
+$('af').addEventListener('submit',e=>{e.preventDefault();
+  const nom=$('aNom').value.trim(),tel=$('aTel').value.replace(/\D/g,''),cd=$('aCd').value.trim(),caso=$('aCaso').value.trim(),out=$('aout');
+  const err=!nom?'Escribe tu nombre.':tel.length<10?'Escribe tu WhatsApp a 10 dígitos.':!cd?'Escribe tu ciudad.':!caso?'Cuéntanos brevemente tu caso.':!$('aOk').checked?'Marca la casilla para aceptar.':'';
+  if(err){out.innerHTML='<p class="err">'+err+'</p>';return}
+  const txt=`Hola, quiero que un abogado revise mi caso.\nNombre: ${nom}\nWhatsApp: ${tel}\nCiudad: ${cd}\nDocumento que estaba viendo: ${NOM[T]}\n\nMi caso:\n${caso}`;
+  const a=document.createElement('a');a.href=`mailto:${MAIL}?subject=${encodeURIComponent('Caso: '+nom)}&body=${encodeURIComponent(txt)}`;a.textContent='Enviar mi caso por correo';a.style.fontWeight='800';
+  out.replaceChildren(a);const p=document.createElement('p');p.textContent=`Se abrirá tu correo con tu caso ya escrito; solo presiona enviar. Si no se abre, escribe a ${MAIL}. Te contactamos por WhatsApp.`;out.append(p)});
 const h=location.hash.slice(1);
 if(!F.elements.g_fecha.value){const d=new Date();F.elements.g_fecha.value=d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')}
 load();
